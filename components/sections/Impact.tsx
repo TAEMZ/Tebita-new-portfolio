@@ -370,7 +370,7 @@ export default function Impact({ initialServices }: { initialServices?: any[] })
                     })}
                   </div>
 
-                  {/* Colorized brand SVG logos only (hover tooltip shows name) */}
+                  {/* Colorized brand SVG logos only (submerge gently into water on hover) */}
                   {current.tags.length > 0 && (
                     <div className="flex flex-wrap items-center gap-5 pt-2">
                       {current.tags.map((tag: string) => (
@@ -378,7 +378,7 @@ export default function Impact({ initialServices }: { initialServices?: any[] })
                           key={tag}
                           title={tag}
                           aria-label={tag}
-                          className="opacity-90 hover:opacity-100 hover:-translate-y-0.5 transition-all cursor-default"
+                          className="water-sink-logo opacity-95 cursor-default"
                         >
                           <TechIcon name={tag} className="w-6 h-6" branded />
                         </div>

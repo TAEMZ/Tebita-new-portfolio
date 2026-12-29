@@ -36,7 +36,7 @@ export default function LoadingScreen() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[9999] bg-[#060b12] flex items-center justify-center transition-opacity duration-300 ${
+      className={`water-surface-dark fixed inset-0 z-[9999] bg-[#060b12] flex items-center justify-center transition-opacity duration-300 ${
         isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
@@ -81,7 +81,7 @@ export default function LoadingScreen() {
         </div>
 
         <div className="text-center">
-          <div className="text-2xl font-semibold tracking-[0.18em] text-[#eaf4ff]">
+          <div className="font-heading text-2xl font-semibold tracking-[0.14em] water-ink-light text-[#eaf4ff]">
             TEBITA <span className="font-light text-sky-300/80">TECH</span>
           </div>
           <div className="mt-3 w-36 h-0.5 rounded-full bg-sky-300/20 overflow-hidden mx-auto">

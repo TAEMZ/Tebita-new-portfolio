@@ -78,17 +78,17 @@ function TechLogoItem({
 }) {
   return (
     <div
-      className={`group flex items-center gap-3.5 transition-transform duration-200 hover:-translate-y-0.5 ${
+      className={`group flex items-center gap-3.5 ${
         compact ? 'shrink-0 py-2' : 'py-2'
       }`}
     >
-      <TechIcon
-        name={name}
-        className={`${
-          compact ? 'w-8 h-8' : 'w-9 h-9'
-        } shrink-0 transition-transform duration-200 group-hover:scale-110`}
-        branded
-      />
+      <span className="water-sink-logo-group shrink-0">
+        <TechIcon
+          name={name}
+          className={`${compact ? 'w-8 h-8' : 'w-9 h-9'} shrink-0`}
+          branded
+        />
+      </span>
       <div className="min-w-0">
         <div className="font-heading text-base font-bold water-ink-light text-[#eaf4ff] whitespace-nowrap leading-tight">
           {name}

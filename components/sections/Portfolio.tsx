@@ -126,13 +126,13 @@ function BentoProjectCard({
             )}
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              {/* Colorized brand SVG logos only (protected by .dark-surface) */}
+              {/* Colorized brand SVG logos only (protected by .dark-surface, sink into water on hover) */}
               <div className="flex flex-wrap items-center gap-4">
                 {stackItems.map((name) => (
                   <span
                     key={name}
                     title={name}
-                    className="inline-flex items-center justify-center opacity-95 group-hover:opacity-100 transition-transform duration-200 hover:-translate-y-0.5"
+                    className="water-sink-logo opacity-95"
                   >
                     <TechIcon name={name} className="w-5 h-5" branded />
                   </span>

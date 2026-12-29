@@ -104,7 +104,7 @@ export default function Footer({
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono font-semibold border border-sky-300/20 bg-sky-400/5 text-sky-300 hover:bg-sky-400/10 transition-colors"
+                  className="water-sink-btn inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono font-semibold border border-sky-300/20 bg-sky-400/5 text-sky-300 hover:bg-sky-400/10 transition-colors"
                 >
                   {copied ? (
                     <>

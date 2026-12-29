@@ -32,7 +32,7 @@ const NAV_LINKS = [
 
 export default function Header() {
   const pathname = usePathname();
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [industriesOpen, setIndustriesOpen] = useState(false);
@@ -41,7 +41,10 @@ export default function Header() {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme') as 'dark' | 'light' | null;
-    if (savedTheme === 'light') {
+    if (savedTheme === 'dark') {
+      setTheme('dark');
+      document.documentElement.classList.remove('light-theme');
+    } else {
       setTheme('light');
       document.documentElement.classList.add('light-theme');
     }
@@ -96,41 +99,43 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between gap-6">
           {/* Refined Geometric Droplet Wordmark */}
           <Link href="/" prefetch className="flex items-center gap-2.5 group shrink-0">
-            <svg
-              width="28"
-              height="28"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              className="w-7 h-7 transition-transform duration-300 group-hover:scale-105"
-            >
-              <defs>
-                <linearGradient
-                  id="tebitaDropletGrad"
-                  x1="7"
-                  y1="3"
-                  x2="17"
-                  y2="22"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopColor="#bae6fd" />
-                  <stop offset="0.48" stopColor="#2698d4" />
-                  <stop offset="1" stopColor="#075985" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M12 2.5C12 2.5 5 10.5 5 15C5 18.866 8.13401 22 12 22C15.866 22 19 18.866 19 15C19 10.5 12 2.5 12 2.5Z"
-                fill="url(#tebitaDropletGrad)"
-              />
-              <path
-                d="M9.4 12.2C9 13.1 8.6 14.3 8.6 15.4C8.6 17.1 10 18.5 11.7 18.6"
-                stroke="#f0f9ff"
-                strokeOpacity="0.5"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-              />
-            </svg>
+            <span className="water-sink-logo-group">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className="w-7 h-7"
+              >
+                <defs>
+                  <linearGradient
+                    id="tebitaDropletGrad"
+                    x1="7"
+                    y1="3"
+                    x2="17"
+                    y2="22"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stopColor="#bae6fd" />
+                    <stop offset="0.48" stopColor="#2698d4" />
+                    <stop offset="1" stopColor="#075985" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M12 2.5C12 2.5 5 10.5 5 15C5 18.866 8.13401 22 12 22C15.866 22 19 18.866 19 15C19 10.5 12 2.5 12 2.5Z"
+                  fill="url(#tebitaDropletGrad)"
+                />
+                <path
+                  d="M9.4 12.2C9 13.1 8.6 14.3 8.6 15.4C8.6 17.1 10 18.5 11.7 18.6"
+                  stroke="#f0f9ff"
+                  strokeOpacity="0.5"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
 
             <span className="font-heading text-lg md:text-xl font-semibold tracking-[-0.025em] flex items-center gap-1">
               <span className="water-ink-light text-[#eaf4ff]">Tebita</span>
@@ -254,7 +259,7 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-full border border-sky-300/10 bg-[#0a1626]/60 hover:bg-sky-400/10 hover:border-sky-300/30 transition-colors light-nav-pill"
+              className="water-sink-btn hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-full border border-sky-300/10 bg-[#0a1626]/60 hover:bg-sky-400/10 hover:border-sky-300/30 transition-colors light-nav-pill"
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             >

@@ -92,7 +92,7 @@ export default function ProjectDetailContent({
                         key={name}
                         title={name}
                         aria-label={name}
-                        className="opacity-90 hover:opacity-100 hover:-translate-y-0.5 transition-all"
+                        className="water-sink-logo opacity-95"
                       >
                         <TechIcon name={name} className="w-6 h-6" branded />
                       </div>
@@ -250,11 +250,13 @@ export default function ProjectDetailContent({
                     title={name}
                     className="flex items-center gap-3.5 group"
                   >
-                    <TechIcon
-                      name={name}
-                      className="w-9 h-9 transition-transform duration-200 group-hover:scale-110"
-                      branded
-                    />
+                    <span className="water-sink-logo-group shrink-0">
+                      <TechIcon
+                        name={name}
+                        className="w-9 h-9"
+                        branded
+                      />
+                    </span>
                     <span className="font-heading text-lg font-bold water-ink-light text-[#eaf4ff]">
                       {name}
                     </span>

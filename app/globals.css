@@ -168,17 +168,115 @@
   }
 
   .droplet-btn:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
-    border-color: rgba(186, 230, 253, 0.45);
+    transform: translateY(2.5px) scale(0.985);
+    filter: brightness(0.97);
+    border-color: rgba(186, 230, 253, 0.42);
     box-shadow:
-      0 12px 26px -10px rgba(2, 100, 160, 0.62),
-      inset 0 1px 0 rgba(240, 249, 255, 0.36),
-      inset 0 -2px 5px rgba(4, 42, 68, 0.32);
+      0 2px 8px -3px rgba(2, 100, 160, 0.42),
+      0 0 0 4px rgba(56, 189, 248, 0.14),
+      inset 0 3px 8px rgba(4, 42, 68, 0.42),
+      inset 0 -1px 2px rgba(240, 249, 255, 0.2);
   }
 
   .droplet-btn:active {
-    transform: translateY(0px) scale(0.99);
+    transform: translateY(4px) scale(0.97);
+  }
+
+  /* Smooth "submerge into water" hover physics for buttons & logos only */
+  .water-sink-btn {
+    position: relative;
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 360ms ease,
+      border-color 260ms ease,
+      background-color 260ms ease;
+    will-change: transform;
+  }
+
+  .water-sink-btn:hover {
+    transform: translateY(2.5px) scale(0.982);
+    filter: brightness(0.96);
+    box-shadow:
+      0 0 0 4px rgba(56, 189, 248, 0.12),
+      inset 0 2px 6px rgba(2, 60, 100, 0.22);
+  }
+
+  .water-sink-btn:active {
+    transform: translateY(4px) scale(0.968);
+  }
+
+  .water-sink-logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 380ms ease,
+      filter 380ms ease;
+    will-change: transform, filter, opacity;
+  }
+
+  .water-sink-logo::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 9999px;
+    border: 1px solid rgba(56, 189, 248, 0);
+    transform: scale(0.7);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 420ms ease,
+      border-color 420ms ease;
+  }
+
+  .water-sink-logo:hover,
+  .group:hover .water-sink-logo-group {
+    transform: translateY(4px) scale(0.92);
+    opacity: 0.78;
+    filter: blur(0.35px) saturate(0.88);
+  }
+
+  .water-sink-logo:hover::after,
+  .group:hover .water-sink-logo-group::after {
+    border-color: rgba(2, 132, 199, 0.34);
+    transform: scale(1.22);
+    opacity: 1;
+  }
+
+  .light-theme .water-sink-logo:hover::after,
+  .light-theme .group:hover .water-sink-logo-group::after {
+    border-color: rgba(2, 132, 199, 0.38);
+  }
+
+  .water-sink-logo-group {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 380ms ease,
+      filter 380ms ease;
+    will-change: transform, filter, opacity;
+  }
+
+  .water-sink-logo-group::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 9999px;
+    border: 1px solid rgba(56, 189, 248, 0);
+    transform: scale(0.7);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 420ms ease,
+      border-color 420ms ease;
   }
 
   .droplet-badge {
@@ -810,8 +908,12 @@
 }
 
 .assistant-launcher:hover {
-  transform: translateY(-2px);
-  border-color: rgba(125, 211, 252, 0.5);
+  transform: translateY(2.5px) scale(0.96);
+  border-color: rgba(125, 211, 252, 0.45);
+  box-shadow:
+    0 2px 10px -4px rgba(2, 100, 160, 0.38),
+    0 0 0 4px rgba(56, 189, 248, 0.12),
+    inset 0 2px 6px rgba(4, 30, 52, 0.36);
   color: #f0f9ff;
 }
 

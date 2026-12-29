@@ -47,10 +47,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${workSans.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${outfit.variable} ${workSans.variable} ${jetbrainsMono.variable} light-theme scroll-smooth`}
       data-scroll-behavior="smooth"
     >
-      <body className="font-sans antialiased bg-[#060b12] text-[#eaf4ff] selection:bg-sky-400/25 selection:text-sky-100 overflow-x-hidden">
+      <body className="font-sans antialiased bg-[#f3f9fd] text-[#071b2e] selection:bg-sky-400/25 selection:text-sky-900 overflow-x-hidden">
         <WaterRippleCanvas />
         <div className="relative z-10">{children}</div>
         <AssistantWidget />

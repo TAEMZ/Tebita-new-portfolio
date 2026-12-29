@@ -243,20 +243,20 @@ export default function Hero() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="w-full sm:w-auto rounded-full border border-sky-300/20 bg-transparent water-ink-light text-[#e0f2fe] hover:bg-sky-400/10 hover:border-sky-300/40 font-medium text-sm px-7 h-11"
+                className="water-sink-btn w-full sm:w-auto rounded-full border border-sky-300/20 bg-transparent water-ink-light text-[#e0f2fe] hover:bg-sky-400/10 hover:border-sky-300/40 font-medium text-sm px-7 h-11"
               >
                 <Link href="/#footer">Contact Us</Link>
               </Button>
             </div>
 
-            {/* Real colorized platform logos only (tooltip shows name) */}
+            {/* Real colorized platform logos only (submerge gently into water on hover) */}
             <div className="mt-12 flex flex-wrap items-center justify-center lg:justify-start gap-6">
               {HERO_BRANDS.map((brand) => (
                 <div
                   key={brand}
                   title={brand}
                   aria-label={brand}
-                  className="opacity-85 hover:opacity-100 hover:-translate-y-0.5 transition-all cursor-default"
+                  className="water-sink-logo opacity-90 cursor-default"
                 >
                   <TechIcon name={brand} className="w-6 h-6" branded />
                 </div>
