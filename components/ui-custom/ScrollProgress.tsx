@@ -8,22 +8,26 @@ export default function ScrollProgress() {
   useEffect(() => {
     const handleScroll = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const currentProgress = (window.scrollY / totalHeight) * 100;
-      setProgress(currentProgress);
+      if (totalHeight <= 0) {
+        setProgress(0);
+        return;
+      }
+      setProgress(Math.min(100, Math.max(0, (window.scrollY / totalHeight) * 100)));
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 w-full h-1 z-[9997] bg-[#E0E0E0]/10">
+    <div
+      aria-hidden="true"
+      className="fixed top-0 left-0 w-full h-[2px] z-[60] bg-transparent pointer-events-none"
+    >
       <div
-        className="h-full bg-gradient-to-r from-[#C0C0C0] via-[#E0E0E0] to-[#C0C0C0] transition-all duration-150"
-        style={{
-          width: `${progress}%`,
-          boxShadow: '0 0 10px rgba(192, 192, 192, 0.5)',
-        }}
+        className="h-full bg-gradient-to-r from-sky-500 via-cyan-300 to-sky-400 transition-all duration-100 ease-out"
+        style={{ width: `${progress}%` }}
       />
     </div>
   );

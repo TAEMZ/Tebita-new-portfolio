@@ -2,75 +2,155 @@
 
 import { useEffect, useState } from 'react';
 
-const MetricCard = ({ label, value, suffix = '', delay = 0 }: { label: string; value: number; suffix?: string; delay?: number }) => {
-    const [count, setCount] = useState(0);
+function DropletCounter({
+  label,
+  value,
+  suffix = '',
+  index,
+}: {
+  label: string;
+  value: number;
+  suffix?: string;
+  index: number;
+}) {
+  const [count, setCount] = useState(value);
 
-    useEffect(() => {
-        const duration = 2000;
-        const steps = 60;
-        const stepTime = duration / steps;
-        let current = 0;
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setCount(value);
+      return;
+    }
 
-        const timer = setTimeout(() => {
-            const interval = setInterval(() => {
-                current += value / steps;
-                if (current >= value) {
-                    setCount(value);
-                    clearInterval(interval);
-                } else {
-                    setCount(Math.floor(current));
-                }
-            }, stepTime);
-            return () => clearInterval(interval);
-        }, delay);
+    setCount(0);
+    const duration = 1400;
+    const steps = 42;
+    const stepTime = duration / steps;
+    let current = 0;
+    let interval: ReturnType<typeof setInterval> | undefined;
 
-        return () => clearTimeout(timer);
-    }, [value, delay]);
+    const timer = setTimeout(() => {
+      interval = setInterval(() => {
+        current += value / steps;
+        if (current >= value) {
+          setCount(value);
+          if (interval) clearInterval(interval);
+        } else {
+          setCount(Math.floor(current));
+        }
+      }, stepTime);
+    }, index * 140);
 
-    return (
-        <div className="flex flex-col items-center p-6 bg-[#0a0a0a] border border-[#333] rounded-xl hover:border-[#00FF00]/50 transition-colors duration-300 group">
-            <div className="text-4xl md:text-5xl font-mono font-bold text-[#E0E0E0] mb-2 group-hover:text-[#00FF00] transition-colors">
-                {count}{suffix}
-            </div>
-            <div className="text-xs md:text-sm text-[#888] uppercase tracking-widest font-light">
-                {label}
-            </div>
-        </div>
-    );
-};
+    return () => {
+      clearTimeout(timer);
+      if (interval) clearInterval(interval);
+    };
+  }, [value, index]);
+
+  const animDelay = `${index * 0.65}s`;
+
+  return (
+    <div className="relative flex flex-col items-center justify-center py-6 px-4">
+      {/* Subtle falling droplet & surface ripple */}
+      <div
+        aria-hidden="true"
+        className="relative w-16 h-14 flex items-center justify-center mb-3"
+      >
+        <svg
+          width="12"
+          height="16"
+          viewBox="0 0 14 18"
+          fill="none"
+          className="animate-droplet-fall absolute top-0"
+          style={{ animationDelay: animDelay }}
+        >
+          <defs>
+            <linearGradient id={`drop-${index}`} x1="7" y1="0" x2="7" y2="18" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#e0f2fe" />
+              <stop offset="0.55" stopColor="#38bdf8" />
+              <stop offset="1" stopColor="#0284c7" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M7 1C7 1 1.5 7.5 1.5 11.2C1.5 14.3 3.96 16.8 7 16.8C10.04 16.8 12.5 14.3 12.5 11.2C12.5 7.5 7 1 7 1Z"
+            fill={`url(#drop-${index})`}
+          />
+        </svg>
+
+        <span
+          className="absolute bottom-1 w-9 h-2.5 rounded-full border border-sky-400/50 animate-ripple-expand"
+          style={{ animationDelay: animDelay }}
+        />
+      </div>
+
+      {/* Borderless numeric counter */}
+      <div className="text-4xl sm:text-5xl md:text-6xl font-bold font-mono metric-numeral tabular-nums tracking-tight leading-none">
+        {count}
+        <span className="text-2xl sm:text-3xl md:text-4xl align-top ml-0.5">{suffix}</span>
+      </div>
+
+      <div className="mt-3 text-xs font-mono uppercase tracking-[0.2em] water-ink-soft text-[#9ec5de] text-center">
+        {label}
+      </div>
+    </div>
+  );
+}
 
 export default function LiveMetrics({ initialMetrics }: { initialMetrics?: any[] }) {
-    const fallbackMetrics = [
-        { label: "System Uptime", value: 99, suffix: "%", delay: 0 },
-        { label: "Global Projects", value: 142, suffix: "", delay: 200 },
-        { label: "Lines of Code", value: 850, suffix: "K+", delay: 400 },
-        { label: "Client ROI", value: 300, suffix: "%", delay: 600 }
-    ];
+  const fallbackMetrics = [
+    { label: 'System Uptime', value: 99, suffix: '%' },
+    { label: 'Workflows Delivered', value: 140, suffix: '+' },
+    { label: 'Integrations Supported', value: 50, suffix: '+' },
+    { label: 'Client Retention', value: 94, suffix: '%' },
+  ];
 
-    const metrics = initialMetrics && initialMetrics.length > 0
-        ? initialMetrics.map((m: any, index: number) => ({
-            label: m.label,
-            value: m.value,
-            suffix: m.suffix || "",
-            delay: index * 200
+  const metrics =
+    initialMetrics && initialMetrics.length > 0
+      ? initialMetrics.map((m: any) => ({
+          label: m.label,
+          value: m.value,
+          suffix: m.suffix || '',
         }))
-        : fallbackMetrics;
+      : fallbackMetrics;
 
-    return (
-        <section className="py-20 bg-[#050505] border-b border-[#333]/50">
-            <div className="max-w-7xl mx-auto px-8">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                    {metrics.map((metric, index) => (
-                        <MetricCard
-                            key={index}
-                            label={metric.label}
-                            value={metric.value}
-                            suffix={metric.suffix}
-                            delay={metric.delay}
-                        />
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+  const gridCols =
+    metrics.length === 1
+      ? 'grid-cols-1'
+      : metrics.length === 2
+      ? 'grid-cols-1 sm:grid-cols-2'
+      : metrics.length === 3
+      ? 'grid-cols-1 sm:grid-cols-3'
+      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
+
+  return (
+    <section
+      aria-label="Key metrics"
+      className="relative py-20 md:py-24 overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 75% 55% at 50% 50%, rgba(14,165,233,0.1), transparent 72%)',
+        }}
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-10">
+        <div className={`grid ${gridCols} gap-8 items-center`}>
+          {metrics.map((metric, index) => (
+            <DropletCounter
+              key={`${metric.label}-${index}`}
+              label={metric.label}
+              value={metric.value}
+              suffix={metric.suffix}
+              index={index}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

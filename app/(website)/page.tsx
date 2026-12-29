@@ -13,7 +13,7 @@ import TechStack from '@/components/sections/TechStack';
 import { getPayload } from 'payload';
 import config from '@/payload.config';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function Home() {
   let services: any[] = [];
@@ -25,10 +25,9 @@ export default async function Home() {
   let techCategories: any[] = [];
   let cta: any = null;
 
-  try {
+  const fetchHomeData = async () => {
     const payload = await getPayload({ config });
-
-    const [servicesData, projectsData, philosophyData, testimonialsData, metricsData, contactData, techCategoriesData, ctaData] = await Promise.all([
+    return Promise.all([
       payload.find({ collection: 'services', sort: 'number' }),
       payload.find({ collection: 'projects' }),
       payload.find({ collection: 'philosophy' }),
@@ -36,8 +35,30 @@ export default async function Home() {
       payload.find({ collection: 'metrics', sort: 'order' }),
       payload.find({ collection: 'contact', limit: 1 }),
       payload.find({ collection: 'techstack', sort: 'order' }),
-      payload.find({ collection: 'cta', limit: 1 })
+      payload.find({ collection: 'cta', limit: 1 }),
     ]);
+  };
+
+  try {
+    let result;
+    try {
+      result = await fetchHomeData();
+    } catch {
+      // Retry once cleanly for transient serverless Postgres idle wake-ups
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      result = await fetchHomeData();
+    }
+
+    const [
+      servicesData,
+      projectsData,
+      philosophyData,
+      testimonialsData,
+      metricsData,
+      contactData,
+      techCategoriesData,
+      ctaData,
+    ] = result;
 
     services = servicesData.docs;
     projects = projectsData.docs;
@@ -48,7 +69,10 @@ export default async function Home() {
     techCategories = techCategoriesData.docs;
     cta = ctaData.docs[0] || null;
   } catch (error) {
-    console.error('Failed to fetch data from PayloadCMS. Using fallback local data.', error);
+    console.warn(
+      'PayloadCMS temporarily unavailable; serving fallback portfolio data.',
+      error instanceof Error ? error.message : String(error)
+    );
   }
 
   return (

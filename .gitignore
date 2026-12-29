@@ -33,6 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# local backup from secondary Vercel account (do not commit)
+.acct2-backup/
+
 # vercel
 .vercel
 

@@ -1,163 +1,135 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { Quote } from 'lucide-react';
 
-// Decrypting Text Component
-const DecryptingText = ({ text, reveal }: { text: string; reveal: boolean }) => {
-    const [displayText, setDisplayText] = useState('');
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&';
+const FALLBACK_TESTIMONIALS = [
+  {
+    quote:
+      "Tebita Tech didn't just build our platform; they engineered a reliable operational backbone. The efficiency gains are measurable across every team.",
+    author: 'Sarah Chen',
+    role: 'CTO, Nexus Dynamics',
+    company: 'FinTech',
+  },
+  {
+    quote:
+      'We were drowning in manual handoffs. They unified our data pipelines and turned our reporting into a live decision tool.',
+    author: 'Marcus Thorne',
+    role: 'Director of Operations',
+    company: 'Global Logistics',
+  },
+  {
+    quote:
+      'Clean architecture that scaled smoothly through our biggest release. Rare to find engineering this disciplined and dependable.',
+    author: 'Elena Rodriguez',
+    role: 'VP of Engineering',
+    company: 'HealthStream',
+  },
+  {
+    quote:
+      'From discovery to deployment, communication stayed crystal clear. Our automated workflows now run quietly around the clock.',
+    author: 'Daniel Bekele',
+    role: 'Head of Product',
+    company: 'Addis Commerce',
+  },
+];
 
-    useEffect(() => {
-        let interval: NodeJS.Timeout;
-        let iteration = 0;
+function TestimonialItem({
+  item,
+}: {
+  item: { quote: string; author: string; role: string; company?: string };
+}) {
+  return (
+    <figure className="shrink-0 w-[320px] sm:w-[400px] md:w-[440px] mx-3 p-6 md:p-7 rounded-2xl water-card flex flex-col justify-between min-h-[220px] whitespace-normal">
+      <div>
+        <Quote
+          className="w-6 h-6 text-sky-400/50 mb-4"
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
+        <blockquote className="text-sm md:text-base font-normal water-ink-light text-[#eaf4ff]/90 leading-relaxed">
+          &ldquo;{item.quote}&rdquo;
+        </blockquote>
+      </div>
 
-        if (reveal) {
-            interval = setInterval(() => {
-                setDisplayText(
-                    text
-                        .split('')
-                        .map((char, index) => {
-                            if (index < iteration) {
-                                return text[index];
-                            }
-                            return chars[Math.floor(Math.random() * chars.length)];
-                        })
-                        .join('')
-                );
+      <figcaption className="mt-6 pt-4 border-t border-sky-300/10 flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <div className="text-sm font-semibold water-ink-light text-[#eaf4ff] truncate">
+            {item.author}
+          </div>
+          <div className="text-xs font-mono water-ink-muted text-[#7aa3bf] truncate mt-0.5">
+            {item.role}
+          </div>
+        </div>
+        {item.company && (
+          <span className="shrink-0 text-[11px] font-mono uppercase tracking-[0.14em] text-sky-300/80">
+            {item.company}
+          </span>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
 
-                if (iteration >= text.length) {
-                    clearInterval(interval);
-                }
-
-                iteration += 1 / 2; // Speed of decryption
-            }, 15);
-        } else {
-            setDisplayText('');
-        }
-
-        return () => clearInterval(interval);
-    }, [text, reveal]);
-
-    return <span>{displayText}</span>;
-};
-
-export default function Testimonials({ initialTestimonials }: { initialTestimonials?: any[] }) {
-    const [activeIndex, setActiveIndex] = useState(0);
-    const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-
-    const fallbackTestimonials = [
-        {
-            quote: "Tebita Tech didn't just build our platform; they engineered a digital nervous system. The efficiency gains are not just measurable; they are exponential.",
-            author: "Sarah Chen",
-            role: "CTO, Nexus Dynamics",
-            company: "FinTech"
-        },
-        {
-            quote: "We were drowning in data. They turned it into our strongest asset. The AI integration feels less like software and more like precognition.",
-            author: "Marcus Thorne",
-            role: "Director of Operations",
-            company: "Global Logistics"
-        },
-        {
-            quote: "Absolute precision. The architecture they deployed scaled effortlessly during our biggest launch. It's rare to see code this clean and powerful.",
-            author: "Elena Rodriguez",
-            role: "VP of Engineering",
-            company: "HealthStream"
-        }
-    ];
-
-    const testimonials = initialTestimonials && initialTestimonials.length > 0
-        ? initialTestimonials.map((t: any) => ({
-            quote: t.quote,
-            author: t.author,
-            role: t.role,
-            company: t.company
+export default function Testimonials({
+  initialTestimonials,
+}: {
+  initialTestimonials?: any[];
+}) {
+  const baseTestimonials =
+    initialTestimonials && initialTestimonials.length > 0
+      ? initialTestimonials.map((t: any) => ({
+          quote: t.quote,
+          author: t.author,
+          role: t.role,
+          company: t.company,
         }))
-        : fallbackTestimonials;
+      : FALLBACK_TESTIMONIALS;
 
-    useEffect(() => {
-        if (!isAutoPlaying) return;
+  // Repeat items enough times so the single half-track is wider than any desktop screen
+  const halfTrack =
+    baseTestimonials.length >= 4
+      ? baseTestimonials
+      : [...baseTestimonials, ...baseTestimonials];
 
-        const interval = setInterval(() => {
-            setActiveIndex((prev) => (prev + 1) % testimonials.length);
-        }, 8000); // Slower rotation for reading
+  return (
+    <section
+      aria-label="Client testimonials"
+      className="relative py-24 md:py-28 border-t border-sky-300/10 overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 45% at 50% 45%, rgba(56,189,248,0.08), transparent 70%)',
+        }}
+      />
 
-        return () => clearInterval(interval);
-    }, [isAutoPlaying, testimonials.length]);
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 mb-12">
+        <p className="font-mono text-xs tracking-[0.25em] uppercase text-sky-300/80 mb-3">
+          Client Feedback
+        </p>
+        <h2 className="text-3xl md:text-5xl font-bold water-ink-light text-[#eaf4ff] tracking-tight">
+          Voices
+        </h2>
+        <p className="mt-3 text-sm md:text-base water-ink-soft text-[#a8c7de] max-w-xl">
+          Perspectives from teams running our automations, APIs, and web platforms in production.
+        </p>
+      </div>
 
-    return (
-        <section className="relative py-40 bg-[#050505] overflow-hidden min-h-screen flex items-center">
-            <div className="max-w-[90%] mx-auto w-full">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-
-                    {/* Left Column: Title & Navigation */}
-                    <div className="lg:col-span-3 flex flex-col justify-between h-full min-h-[50vh]">
-                        <div>
-                            <h2 className="text-sm font-mono text-[#E0E0E0]/50 tracking-[0.5em] uppercase mb-8 light-theme:text-black/50">
-                                Voices
-                            </h2>
-                            <div className="w-12 h-0.5 bg-[#E0E0E0]/20 light-theme:bg-black/20" />
-                        </div>
-
-                        <div className="flex flex-col gap-4 mt-auto">
-                            {testimonials.map((_, idx) => (
-                                <button
-                                    key={idx}
-                                    onClick={() => {
-                                        setActiveIndex(idx);
-                                        setIsAutoPlaying(false);
-                                    }}
-                                    className={`text-left text-sm font-mono transition-all duration-300 ${activeIndex === idx
-                                        ? 'text-[#E0E0E0] pl-4 border-l-2 border-[#E0E0E0] light-theme:text-black light-theme:border-black'
-                                        : 'text-[#E0E0E0]/30 hover:text-[#E0E0E0]/70 pl-0 border-l-2 border-transparent light-theme:text-black/30 light-theme:hover:text-black/70'
-                                        }`}
-                                >
-                                    {String(idx + 1).padStart(2, '0')}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Right Column: Massive Quote */}
-                    <div className="lg:col-span-9 relative">
-                        {/* Huge Background Quote Mark */}
-                        <div className="absolute -top-20 -left-20 text-[12rem] md:text-[20rem] font-serif text-[#E0E0E0]/5 leading-none select-none pointer-events-none light-theme:text-black/5">
-                            "
-                        </div>
-
-                        <div className="relative z-10">
-                            <h3 className="text-3xl md:text-5xl lg:text-6xl font-light text-[#E0E0E0] leading-[1.1] mb-16 tracking-tight light-theme:text-black">
-                                <span className="text-[#E0E0E0]/30 light-theme:text-black/30 mr-2">"</span>
-                                <DecryptingText
-                                    text={testimonials[activeIndex].quote}
-                                    reveal={true}
-                                    key={`quote-${activeIndex}`}
-                                />
-                                <span className="text-[#E0E0E0]/30 light-theme:text-black/30 ml-2">"</span>
-                            </h3>
-
-                            <div className="flex flex-col md:flex-row md:items-end gap-8 border-t border-[#E0E0E0]/10 pt-12 light-theme:border-black/10">
-                                <div>
-                                    <div className="text-xl md:text-2xl text-[#E0E0E0] font-medium mb-2 light-theme:text-black">
-                                        <DecryptingText
-                                            text={testimonials[activeIndex].author}
-                                            reveal={true}
-                                            key={`author-${activeIndex}`}
-                                        />
-                                    </div>
-                                    <div className="text-[#E0E0E0]/50 font-mono text-sm uppercase tracking-widest light-theme:text-black/50">
-                                        {testimonials[activeIndex].role}
-                                    </div>
-                                </div>
-
-                                <div className="md:ml-auto text-[#E0E0E0]/60 font-serif italic text-lg light-theme:text-black/60">
-                                    {testimonials[activeIndex].company}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      {/* Seamless horizontal auto-scrolling marquee (pauses on hover/focus) */}
+      <div className="relative z-10 marquee-container marquee-mask overflow-hidden py-3">
+        <div className="marquee-track-left marquee-track-slow">
+          {halfTrack.map((item, idx) => (
+            <TestimonialItem key={`a-${idx}`} item={item} />
+          ))}
+          {halfTrack.map((item, idx) => (
+            <div key={`b-${idx}`} aria-hidden="true">
+              <TestimonialItem item={item} />
             </div>
-        </section>
-    );
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

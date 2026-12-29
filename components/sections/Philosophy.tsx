@@ -1,153 +1,186 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 
-export default function Philosophy({ initialPhilosophy }: { initialPhilosophy?: any[] }) {
-  const [codeLines, setCodeLines] = useState<string[]>([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const philosophyHighlights = initialPhilosophy?.[0]?.content?.map((c: any) => c.point) || [
-    'Pure implementation over promised perfection',
-    'Hardware-software convergence as the ultimate goal',
-    'AI as an extension of human intent, not a replacement',
-    'Extreme minimalism in code, maximum impact in output',
+export default function Philosophy({
+  initialPhilosophy,
+}: {
+  initialPhilosophy?: any[];
+}) {
+  const philosophyHighlights = initialPhilosophy?.[0]?.content
+    ?.map((c: any) => c.point)
+    .filter(Boolean) || [
+    'Practical implementation over theoretical complexity',
+    'Unified data pipelines and maintainable web architecture',
+    'AI integrated as a dependable operational tool',
+    'Minimal, readable systems with measurable business value',
   ];
-
-  const codeSequence = [
-    '// Initialize innovation',
-    'const solution = analyze(problem);',
-    '',
-    'function optimize(code) {',
-    '  while (!isPerfect(code)) {',
-    '    code = refactor(code);',
-    '    code = enhance(code);',
-    '  }',
-    '  return code;',
-    '}',
-    '',
-    'const impact = solution.map(idea => {',
-    '  return idea.transform().scale();',
-    '});',
-    '',
-    '// Create ripples',
-    'deploy(impact);',
-  ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => {
-        if (prev < codeSequence.length - 1) {
-          return prev + 1;
-        }
-        return 0;
-      });
-    }, 200);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    setCodeLines(codeSequence.slice(0, currentIndex + 1));
-  }, [currentIndex]);
 
   return (
-    <section id="philosophy" className="relative min-h-screen py-32 bg-[#050505]">
-      <div className="max-w-7xl mx-auto px-8 md:px-16">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div className="relative h-[600px] glass-card p-8 overflow-hidden">
-            <div className="absolute top-4 left-4 flex gap-2">
-              <div className="w-3 h-3 rounded-full bg-[#FF5F56]"></div>
-              <div className="w-3 h-3 rounded-full bg-[#FFBD2E]"></div>
-              <div className="w-3 h-3 rounded-full bg-[#27C93F]"></div>
-            </div>
+    <section
+      id="philosophy"
+      className="relative py-28 md:py-36 border-t border-sky-300/10 overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 55% 45% at 25% 50%, rgba(56,189,248,0.12), transparent 70%)',
+        }}
+      />
 
-            <div className="mt-12 font-mono text-sm leading-relaxed">
-              {codeLines.map((line, index) => (
-                <div
-                  key={index}
-                  className="transition-all duration-300"
-                  style={{
-                    opacity: index === currentIndex ? 1 : 0.5,
-                  }}
-                >
-                  <span className="text-[#C0C0C0]/30 mr-4 select-none">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span
-                    className={
-                      line.startsWith('//')
-                        ? 'text-[#6A9955]'
-                        : line.includes('function') ||
-                          line.includes('const') ||
-                          line.includes('return') ||
-                          line.includes('while')
-                          ? 'text-[#C586C0]'
-                          : line.includes('solution') ||
-                            line.includes('impact') ||
-                            line.includes('code')
-                            ? 'text-[#9CDCFE]'
-                            : 'text-[#E0E0E0]'
-                    }
-                  >
-                    {line || '\u00A0'}
-                  </span>
-                  {index === currentIndex && (
-                    <span className="inline-block w-2 h-4 bg-[#C0C0C0] ml-1 animate-pulse"></span>
-                  )}
-                </div>
-              ))}
-            </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10">
+        <div className="grid lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+          {/* Left: Crystalline Water Droplet & Concentric Ripple Centerpiece */}
+          <div className="lg:col-span-5 flex items-center justify-center">
+            <div className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center">
+              {/* Soft caustic pool */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-6 rounded-full blur-3xl opacity-45"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(56,189,248,0.45) 0%, rgba(14,165,233,0.18) 50%, transparent 75%)',
+                }}
+              />
 
-            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#050505] to-transparent pointer-events-none"></div>
+              {/* Concentric expanding water ripples */}
+              <span
+                aria-hidden="true"
+                className="absolute w-56 h-56 rounded-full border border-sky-400/30 animate-ripple-orbit"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute w-56 h-56 rounded-full border border-cyan-300/25 animate-ripple-orbit"
+                style={{ animationDelay: '1.6s' }}
+              />
+              <span
+                aria-hidden="true"
+                className="absolute w-56 h-56 rounded-full border border-sky-300/20 animate-ripple-orbit"
+                style={{ animationDelay: '3.2s' }}
+              />
+
+              {/* Sculptural 3D Glass Droplet */}
+              <svg
+                viewBox="0 0 180 220"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className="relative z-10 w-40 h-48 sm:w-48 sm:h-56 animate-gentle-bob drop-shadow-[0_24px_45px_rgba(14,165,233,0.48)]"
+              >
+                <defs>
+                  <radialGradient id="dropBody3D" cx="38%" cy="38%" r="68%">
+                    <stop offset="0%" stopColor="#f0f9ff" stopOpacity="0.95" />
+                    <stop offset="28%" stopColor="#7dd3fc" stopOpacity="0.88" />
+                    <stop offset="62%" stopColor="#0ea5e9" stopOpacity="0.82" />
+                    <stop offset="100%" stopColor="#0c4a6e" stopOpacity="0.94" />
+                  </radialGradient>
+                  <linearGradient id="dropRim" x1="90" y1="10" x2="90" y2="210" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#e0f2fe" stopOpacity="0.9" />
+                    <stop offset="55%" stopColor="#38bdf8" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#67e8f9" stopOpacity="0.85" />
+                  </linearGradient>
+                  <radialGradient id="dropSpec" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.9" />
+                    <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <path
+                  d="M90 12C90 12 24 88 24 138C24 176.66 53.55 208 90 208C126.45 208 156 176.66 156 138C156 88 90 12 90 12Z"
+                  fill="url(#dropBody3D)"
+                  stroke="url(#dropRim)"
+                  strokeWidth="2"
+                />
+
+                {/* Specular crescent highlight */}
+                <ellipse
+                  cx="63"
+                  cy="118"
+                  rx="14"
+                  ry="32"
+                  transform="rotate(-14 63 118)"
+                  fill="url(#dropSpec)"
+                  opacity="0.65"
+                />
+
+                {/* Subtle bottom caustic reflection */}
+                <path
+                  d="M62 178C74 190 104 192 122 176"
+                  stroke="#bae6fd"
+                  strokeOpacity="0.6"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+
+                {/* Pinpoint glints */}
+                <circle cx="72" cy="80" r="4.5" fill="#ffffff" fillOpacity="0.8" />
+                <circle cx="116" cy="158" r="3" fill="#cffafe" fillOpacity="0.55" />
+              </svg>
+
+              {/* Horizontal ripple reflection beneath droplet */}
+              <div
+                aria-hidden="true"
+                className="absolute bottom-6 w-40 h-4 rounded-full blur-sm"
+                style={{
+                  background:
+                    'radial-gradient(ellipse, rgba(56,189,248,0.45) 0%, transparent 72%)',
+                }}
+              />
+            </div>
           </div>
 
-          <div className="space-y-12">
+          {/* Right: Editorial Narrative */}
+          <div className="lg:col-span-7 space-y-8">
             <div>
-              <h2 className="text-5xl md:text-6xl font-bold text-[#E0E0E0] tracking-tight mb-8">
-                ABOUT US<span className="liquid-text">.</span>
+              <p className="font-mono text-xs tracking-[0.25em] uppercase text-sky-300/80 mb-4">
+                Principles
+              </p>
+              <h2 className="text-4xl md:text-6xl font-bold water-ink-light text-[#eaf4ff] tracking-tight">
+                About Us
               </h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-[#C0C0C0] to-transparent"></div>
+              <div
+                className="mt-6 w-20 h-0.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300/20"
+                aria-hidden="true"
+              />
             </div>
 
-            <div className="space-y-8 text-lg text-[#C0C0C0] leading-relaxed">
+            <div className="space-y-5 text-base md:text-lg water-ink-soft text-[#a8c7de] leading-relaxed">
               <p>
-                Technology is only as good as the value it creates. At Tebita Tech, we believe in{' '}
-                <span className="text-[#E0E0E0] font-semibold">partnership over transactions.</span>
+                Tebita means droplet. One thoughtful system creates ripples across your entire organization. We prioritize{' '}
+                <span className="water-ink-light text-[#eaf4ff] font-medium">
+                  long-term partnerships over one-off builds.
+                </span>
               </p>
 
               <p>
-                We don't just build software; we build{' '}
-                <span className="liquid-text font-semibold">
-                  sustainable foundations for your growth.
-                </span>{' '}
-                Our approach is rooted in understanding your unique challenges and crafting solutions that stand the test of time.
+                We design{' '}
+                <span className="liquid-text font-medium">
+                  sustainable foundations for growth
+                </span>
+                , rooted in clear architecture, practical automation, and respect for the teams who operate them every day.
               </p>
-
-              <p>
-                We take pride in our craft. Every system we design is built with clarity, purpose, and a deep respect for the people who will use it.
-              </p>
-
-              <div className="pt-8 space-y-4">
-                {philosophyHighlights.map((point: string, idx: number) => (
-                  <div key={idx} className="flex items-start gap-4">
-                    <div className="w-2 h-2 bg-[#C0C0C0] rounded-full mt-2"></div>
-                    <div>
-                      <p className="text-base text-[#C0C0C0]/70">
-                        {point}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
 
-            <div className="pt-8">
-              <blockquote className="border-l-2 border-[#C0C0C0] pl-6 italic text-xl text-[#E0E0E0]">
-                "Technology is fluid. A single line of code creates a ripple effect of automation
-                and utility."
-              </blockquote>
-              <p className="mt-4 font-mono text-sm text-[#C0C0C0]/50">— TEBITA TECH MANIFESTO</p>
-            </div>
+            <ul className="pt-4 space-y-3.5">
+              {philosophyHighlights.map((point: string, idx: number) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-3 text-sm md:text-base water-ink-soft text-[#b8d4e8]"
+                >
+                  <ArrowRight
+                    className="w-4 h-4 mt-1 text-sky-400 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <blockquote className="border-l-2 border-sky-400/70 pl-5 py-1 italic text-base md:text-lg water-ink-light text-[#e0f2fe]">
+              &ldquo;Reliable software removes friction quietly, connecting systems so teams can focus on decisions that matter.&rdquo;
+            </blockquote>
           </div>
         </div>
       </div>

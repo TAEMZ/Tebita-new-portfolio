@@ -71,6 +71,7 @@ export default buildConfig({
                     name: 'number',
                     type: 'text',
                     required: true,
+                    index: true,
                     admin: {
                         placeholder: '01',
                     },
@@ -121,6 +122,7 @@ export default buildConfig({
                     name: 'title',
                     type: 'text',
                     required: true,
+                    index: true,
                     admin: {
                         placeholder: 'Project Name',
                     },
@@ -259,6 +261,7 @@ export default buildConfig({
                     type: 'number',
                     required: true,
                     defaultValue: 0,
+                    index: true,
                     admin: {
                         placeholder: '0',
                         description: 'Display order (0 = first, 1 = second, etc.)',
@@ -347,6 +350,7 @@ export default buildConfig({
                     type: 'number',
                     required: true,
                     defaultValue: 0,
+                    index: true,
                     admin: {
                         placeholder: '0',
                     },
@@ -437,8 +441,12 @@ export default buildConfig({
             ssl: {
                 rejectUnauthorized: false,
             },
+            max: 5,
+            idleTimeoutMillis: 15000,
+            connectionTimeoutMillis: 10000,
+            keepAlive: true,
         },
-        push: true,
+        push: process.env.PAYLOAD_PUSH === 'true',
     }),
     sharp,
 })

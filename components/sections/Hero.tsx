@@ -1,552 +1,370 @@
-// 'use client';
-
-// import { useEffect, useRef, useState } from 'react';
-
-// export default function Hero() {
-//   const sphereRef = useRef<HTMLDivElement>(null);
-//   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-
-//   useEffect(() => {
-//     const handleMouseMove = (e: MouseEvent) => {
-//       const x = (e.clientX / window.innerWidth) * 2 - 1;
-//       const y = (e.clientY / window.innerHeight) * 2 - 1;
-//       setMousePosition({ x, y });
-//     };
-
-//     window.addEventListener('mousemove', handleMouseMove);
-//     return () => window.removeEventListener('mousemove', handleMouseMove);
-//   }, []);
-
-//   return (
-//     <section
-//       id="hero"
-//       className="relative w-full h-screen flex items-center justify-center bg-[#050505] overflow-hidden"
-//     >
-//       <div
-//         className="absolute inset-0 opacity-20"
-//         style={{
-//           background: `radial-gradient(circle at ${50 + mousePosition.x * 10}% ${50 + mousePosition.y * 10}%, rgba(192,192,192,0.1) 0%, transparent 50%)`,
-//           transition: 'background 0.3s ease',
-//         }}
-//       />
-
-//       <div className="relative z-10 flex flex-col items-center justify-center w-full h-full">
-//         <div className="flex-1 flex items-end justify-center w-full">
-//           <div className="text-center max-w-4xl px-8 mb-12">
-//             <div className="overflow-hidden mb-4">
-//               <p className="text-xs md:text-sm font-mono text-[#C0C0C0]/70 tracking-[0.3em] uppercase animate-[slideDown_0.8s_ease-out]">
-//                 Welcome to the Future
-//               </p>
-//             </div>
-//             <div className="overflow-hidden">
-//               <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-[#E0E0E0] leading-tight tracking-tight animate-[slideDown_1s_ease-out_0.2s_backwards]">
-//                 Where Every Line of Code
-//                 <br />
-//                 Creates <span className="liquid-text">Infinite Ripples</span>
-//               </h2>
-//             </div>
-//             <div className="overflow-hidden mt-6">
-//               <p className="text-sm md:text-base text-[#C0C0C0]/80 font-light leading-relaxed max-w-2xl mx-auto animate-[slideDown_1.2s_ease-out_0.4s_backwards]">
-//                 Precision-engineered solutions in artificial intelligence, full-stack architecture,
-//                 and hyper-automation. We don't just build technology—we engineer flow.
-//               </p>
-//             </div>
-//             <div className="mt-8 h-px w-32 mx-auto bg-gradient-to-r from-transparent via-[#C0C0C0] to-transparent animate-[expand_1.5s_ease-out_0.6s_backwards]" />
-//           </div>
-//         </div>
-
-//         <div
-//           ref={sphereRef}
-//           className="relative w-64 h-64 md:w-96 md:h-96 rounded-full transition-transform duration-300 ease-out"
-//           style={{
-//             transform: `translate(${mousePosition.x * 20}px, ${mousePosition.y * 20}px) scale(${1 + Math.abs(mousePosition.x) * 0.05})`,
-//             background: 'radial-gradient(circle at 30% 30%, #E8E8E8, #A0A0A0)',
-//             boxShadow: '0 20px 60px rgba(192, 192, 192, 0.3), inset 0 -20px 40px rgba(0, 0, 0, 0.4)',
-//           }}
-//         >
-//           <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/20 to-transparent" />
-
-//           <div className="absolute inset-0 flex items-center justify-center">
-//             <div className="w-3/4 h-3/4 rounded-lg bg-[#050505]/80 backdrop-blur-sm border border-[#E0E0E0]/10 p-4 overflow-hidden">
-//               <div className="font-mono text-[#00FF00] text-xs md:text-sm leading-relaxed">
-//                 <span className="text-[#E0E0E0]">{'>'}</span> tebita.init()
-//                 <br />
-//                 <span className="text-[#C0C0C0]">Loading intelligence...</span>
-//                 <br />
-//                 <span className="text-[#00FF00]">✓ System ready</span>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-
-//         <div className="flex-1 flex items-start justify-start w-full pl-12" />
-//       </div>
-
-//       <div className="absolute bottom-12 left-12 z-20 max-w-2xl">
-//         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-none mb-6 tracking-tight">
-//           <span className="block text-[#E0E0E0]">TEBITA.</span>
-//         </h1>
-//         <p className="text-lg md:text-2xl text-[#C0C0C0] font-light leading-relaxed tracking-wide">
-//           From a single drop,
-//           <br />
-//           <span className="liquid-text">an ocean of intelligence.</span>
-//         </p>
-//       </div>
-
-//       <div className="absolute bottom-8 right-8 z-20">
-//         <button
-//           onClick={() => document.getElementById('impact')?.scrollIntoView({ behavior: 'smooth' })}
-//           className="w-12 h-12 rounded-full border border-[#C0C0C0]/30 flex items-center justify-center hover:border-[#C0C0C0] transition-all duration-300 hover:shadow-[0_0_20px_rgba(192,192,192,0.3)]"
-//           aria-label="Scroll down"
-//         >
-//           <svg
-//             className="w-6 h-6 text-[#C0C0C0] animate-bounce"
-//             fill="none"
-//             strokeLinecap="round"
-//             strokeLinejoin="round"
-//             strokeWidth="2"
-//             viewBox="0 0 24 24"
-//             stroke="currentColor"
-//           >
-//             <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-//           </svg>
-//         </button>
-//       </div>
-//     </section>
-//   );
-// }
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { TechIcon } from '@/components/ui-custom/TechIcon';
+
+type Slide =
+  | { id: string; kind: 'video'; title: string; subtitle: string; src: string }
+  | { id: string; kind: 'canvas'; title: string; subtitle: string };
+
+const HERO_SLIDES: Slide[] = [
+  {
+    id: 'n8n',
+    kind: 'video',
+    title: 'Event-Driven n8n Orchestration',
+    subtitle: 'Live multi-branch AI agent workflow',
+    src: '/assets/my-n8n.mp4',
+  },
+  {
+    id: 'make',
+    kind: 'video',
+    title: 'Make Scenario Automation',
+    subtitle: 'Cross-platform data sync & routing',
+    src: '/assets/make.mp4',
+  },
+  {
+    id: 'canvas',
+    kind: 'canvas',
+    title: 'AI Operations Pipeline',
+    subtitle: 'Webhook intake to structured storage',
+  },
+];
+
+const HERO_BRANDS = ['n8n', 'Make', 'Zapier', 'Next.js', 'PostgreSQL', 'Claude'];
+
+function LiveWorkflowCanvas() {
+  return (
+    <div className="relative w-full h-full bg-[#07111c] p-6 sm:p-8 flex flex-col justify-center overflow-hidden">
+      {/* Subtle architectural dot field */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-20"
+        style={{
+          backgroundImage:
+            'radial-gradient(rgba(125,211,252,0.45) 1px, transparent 1px)',
+          backgroundSize: '20px 20px',
+        }}
+      />
+
+      {/* Animated SVG connecting flow paths */}
+      <svg
+        viewBox="0 0 560 220"
+        fill="none"
+        className="relative z-10 w-full h-auto"
+        aria-hidden="true"
+      >
+        <path
+          d="M95 110 C150 110, 165 60, 225 60"
+          stroke="rgba(56,189,248,0.3)"
+          strokeWidth="2"
+        />
+        <path
+          d="M95 110 C150 110, 165 160, 225 160"
+          stroke="rgba(34,211,238,0.3)"
+          strokeWidth="2"
+        />
+        <path
+          d="M325 60 C375 60, 390 110, 445 110"
+          stroke="rgba(56,189,248,0.3)"
+          strokeWidth="2"
+        />
+        <path
+          d="M325 160 C375 160, 390 110, 445 110"
+          stroke="rgba(34,211,238,0.3)"
+          strokeWidth="2"
+        />
+
+        {/* Animated travelling water-light dashes */}
+        <motion.path
+          d="M95 110 C150 110, 165 60, 225 60"
+          stroke="#38bdf8"
+          strokeWidth="2.5"
+          strokeDasharray="16 140"
+          animate={{ strokeDashoffset: [156, 0] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
+        />
+        <motion.path
+          d="M95 110 C150 110, 165 160, 225 160"
+          stroke="#22d3ee"
+          strokeWidth="2.5"
+          strokeDasharray="16 140"
+          animate={{ strokeDashoffset: [156, 0] }}
+          transition={{ duration: 2.2, delay: 0.4, repeat: Infinity, ease: 'linear' }}
+        />
+        <motion.path
+          d="M325 60 C375 60, 390 110, 445 110"
+          stroke="#67e8f9"
+          strokeWidth="2.5"
+          strokeDasharray="16 140"
+          animate={{ strokeDashoffset: [156, 0] }}
+          transition={{ duration: 2.2, delay: 0.8, repeat: Infinity, ease: 'linear' }}
+        />
+        <motion.path
+          d="M325 160 C375 160, 390 110, 445 110"
+          stroke="#38bdf8"
+          strokeWidth="2.5"
+          strokeDasharray="16 140"
+          animate={{ strokeDashoffset: [156, 0] }}
+          transition={{ duration: 2.2, delay: 1.2, repeat: Infinity, ease: 'linear' }}
+        />
+      </svg>
+
+      {/* Real Brand Nodes Positioned Over Flow */}
+      <div className="absolute inset-0 z-20 flex items-center justify-between px-6 sm:px-10">
+        {/* Input Node */}
+        <div className="flex flex-col items-center gap-2">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0c1d30] border border-sky-300/30 shadow-[0_12px_28px_-8px_rgba(2,132,199,0.5)] flex items-center justify-center">
+            <TechIcon name="n8n" className="w-7 h-7 sm:w-8 sm:h-8" branded />
+          </div>
+          <span className="text-[11px] font-mono text-sky-200/80">n8n Trigger</span>
+        </div>
+
+        {/* Middle AI Processing Nodes */}
+        <div className="flex flex-col gap-10 sm:gap-14">
+          <div className="flex flex-col items-center gap-1.5">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0c1d30] border border-sky-300/20 shadow-[0_12px_28px_-8px_rgba(2,132,199,0.4)] flex items-center justify-center">
+              <TechIcon name="Claude" className="w-6 h-6 sm:w-7 sm:h-7" branded />
+            </div>
+            <span className="text-[10px] font-mono text-sky-200/70">Claude</span>
+          </div>
+          <div className="flex flex-col items-center gap-1.5">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0c1d30] border border-cyan-300/20 shadow-[0_12px_28px_-8px_rgba(34,211,238,0.35)] flex items-center justify-center">
+              <TechIcon name="OpenAI" className="w-6 h-6 sm:w-7 sm:h-7" branded />
+            </div>
+            <span className="text-[10px] font-mono text-sky-200/70">OpenAI</span>
+          </div>
+        </div>
+
+        {/* Output Database Node */}
+        <div className="flex flex-col items-center gap-2">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0c1d30] border border-sky-300/30 shadow-[0_12px_28px_-8px_rgba(2,132,199,0.5)] flex items-center justify-center">
+            <TechIcon name="PostgreSQL" className="w-7 h-7 sm:w-8 sm:h-8" branded />
+          </div>
+          <span className="text-[11px] font-mono text-sky-200/80">PostgreSQL</span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Hero() {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [code, setCode] = useState('');
-  const [phase, setPhase] = useState(0);
-  var [erase, setErase] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
 
-  // Code typing + erasing logic
   useEffect(() => {
-    const lines = [
-      "> tebita.init()",
-      "Loading intelligence...",
-      "✓ System ready",
-    ];
-
-    let index = 0;
-    let charIndex = 0;
-
-    const interval = setInterval(() => {
-      const current = lines[index];
-
-      if (!erase) {
-        // typing
-        setCode(current.slice(0, charIndex));
-        charIndex++;
-
-        if (charIndex > current.length + 5) {
-          erase = true;
-        }
-      } else {
-        // erasing
-        setCode(current.slice(0, charIndex));
-        charIndex--;
-
-        if (charIndex < 0) {
-          erase = false;
-          index = (index + 1) % lines.length;
-        }
-      }
-    }, 60);
-
-    return () => clearInterval(interval);
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6500);
+    return () => clearInterval(timer);
   }, []);
 
-  // Orb movement
-  useEffect(() => {
-    const move = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 20;
-      const y = (e.clientY / window.innerHeight - 0.5) * 20;
-      setPos({ x, y });
-    };
-    window.addEventListener('mousemove', move);
-    return () => window.removeEventListener('mousemove', move);
-  }, []);
+  const current = HERO_SLIDES[activeSlide];
 
   return (
     <section
       id="hero"
-      className="relative w-full h-screen bg-black text-white overflow-hidden"
+      className="relative w-full min-h-screen flex items-center overflow-hidden pt-28 pb-20"
     >
-      {/* Glow */}
+      {/* Layered aquatic caustic atmosphere */}
       <div
-        className="absolute inset-0 opacity-40"
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          background: `radial-gradient(circle at ${50 + pos.x}% ${50 + pos.y}%, rgba(255,255,255,0.08), transparent 60%)`,
+          background:
+            'radial-gradient(ellipse 60% 50% at 74% 48%, rgba(56,189,248,0.16), transparent 68%), radial-gradient(ellipse 45% 40% at 15% 22%, rgba(34,211,238,0.1), transparent 65%)',
         }}
       />
 
-      {/* MAIN */}
-      <div className="relative w-full h-full flex flex-col md:flex-row items-center pt-20 md:pt-0">
+      {/* Sculptural subtle water-flow curve behind hero */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 600"
+        fill="none"
+        className="absolute inset-x-0 bottom-0 w-full h-auto opacity-20 pointer-events-none"
+      >
+        <path
+          d="M-60 440 C260 320, 560 540, 880 390 C1180 250, 1340 360, 1520 300"
+          stroke="url(#heroWaveGrad)"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M-60 490 C300 370, 620 580, 960 430 C1240 300, 1380 410, 1520 350"
+          stroke="url(#heroWaveGrad)"
+          strokeWidth="1"
+          strokeOpacity="0.6"
+        />
+        <defs>
+          <linearGradient id="heroWaveGrad" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#38bdf8" stopOpacity="0" />
+            <stop offset="0.35" stopColor="#38bdf8" />
+            <stop offset="0.7" stopColor="#22d3ee" />
+            <stop offset="1" stopColor="#38bdf8" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+      </svg>
 
-        {/* LEFT TEXT */}
-        <div className="relative z-10 w-full md:w-1/2 h-1/2 md:h-full flex flex-col justify-center px-6 md:pl-16 text-center md:text-left">
-          <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6">
-            We Build <span className="text-gray-300">Automations</span>
-          </h1>
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+          {/* Left Column: Editorial Headline, CTAs & Real Logo Bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="lg:col-span-5 text-center lg:text-left"
+          >
+            <p className="font-mono text-xs tracking-[0.22em] uppercase text-sky-300/80 mb-5">
+              Tebita Tech
+            </p>
 
-          <p className="text-gray-400 text-lg max-w-lg mx-auto md:mx-0 leading-relaxed">
-            Connecting your tools, automating your workflows, and building web apps that make your life easier.
-          </p>
-        </div>
+            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.08] water-ink-light text-[#eaf4ff] mb-6">
+              Fluid Systems &amp;{' '}
+              <span className="liquid-text">Intelligent Automation</span>
+            </h1>
 
-        {/* RIGHT — VIDEO CAROUSEL (Editorial Style) */}
-        <div className="relative w-full md:w-1/2 h-1/2 md:h-full flex items-center justify-center">
-          {/* Background Accent */}
-          <div className="absolute top-1/4 right-0 w-96 h-96 bg-gradient-to-br from-[#00FF00]/5 to-transparent blur-3xl pointer-events-none" />
+            <p className="text-base sm:text-lg font-normal water-ink-soft text-[#a8c7de] max-w-lg mx-auto lg:mx-0 leading-relaxed mb-9">
+              Web and mobile apps, automation bots, AI systems, and custom MCP integrations built for real day-to-day work.
+            </p>
 
-          <div className="relative w-full px-8 md:px-12">
-            {/* Label */}
-            <div className="mb-4 flex items-center gap-3">
-              <div className="w-8 h-px bg-[#E0E0E0]/30 light-theme:bg-black/20" />
-              <span className="text-xs font-mono text-[#E0E0E0]/50 tracking-[0.3em] uppercase light-theme:text-black/50">
-                In Action
-              </span>
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <Button
+                asChild
+                size="lg"
+                className="droplet-btn w-full sm:w-auto rounded-full font-medium text-sm px-7 h-11"
+              >
+                <Link href="/#portfolio">
+                  View Projects
+                  <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="w-full sm:w-auto rounded-full border border-sky-300/20 bg-transparent water-ink-light text-[#e0f2fe] hover:bg-sky-400/10 hover:border-sky-300/40 font-medium text-sm px-7 h-11"
+              >
+                <Link href="/#footer">Contact Us</Link>
+              </Button>
             </div>
 
-            {/* Video Container with Floating Icons */}
-            <div className="relative w-full aspect-video overflow-visible">
-              {/* Floating Icons */}
-              <div className="absolute -inset-12 pointer-events-none">
-                {/* n8n icon */}
-                <div className="absolute top-0 left-0 w-12 h-12 rounded-lg bg-[#EA4B71]/10 border border-[#EA4B71]/20 flex items-center justify-center animate-float" style={{ animationDelay: '0s' }}>
-                  <span className="text-xl">⚡</span>
+            {/* Real colorized platform logos only (tooltip shows name) */}
+            <div className="mt-12 flex flex-wrap items-center justify-center lg:justify-start gap-6">
+              {HERO_BRANDS.map((brand) => (
+                <div
+                  key={brand}
+                  title={brand}
+                  aria-label={brand}
+                  className="opacity-85 hover:opacity-100 hover:-translate-y-0.5 transition-all cursor-default"
+                >
+                  <TechIcon name={brand} className="w-6 h-6" branded />
                 </div>
-                {/* Zapier icon */}
-                <div className="absolute top-1/4 right-0 w-10 h-10 rounded-lg bg-[#FF4A00]/10 border border-[#FF4A00]/20 flex items-center justify-center animate-float" style={{ animationDelay: '1s' }}>
-                  <span className="text-lg">🟠</span>
-                </div>
-                {/* Make icon */}
-                <div className="absolute bottom-0 left-1/4 w-11 h-11 rounded-lg bg-[#6D3AFF]/10 border border-[#6D3AFF]/20 flex items-center justify-center animate-float" style={{ animationDelay: '2s' }}>
-                  <span className="text-lg">🟣</span>
-                </div>
-                {/* API icon */}
-                <div className="absolute bottom-1/4 right-1/4 w-9 h-9 rounded-lg bg-[#00D4FF]/10 border border-[#00D4FF]/20 flex items-center justify-center animate-float" style={{ animationDelay: '1.5s' }}>
-                  <span className="text-sm">🔌</span>
-                </div>
-              </div>
+              ))}
+            </div>
+          </motion.div>
 
-              {/* Video Container - Rounded */}
-              <div className="relative w-full h-full rounded-2xl overflow-hidden bg-black/20 backdrop-blur-sm light-theme:bg-white/50 shadow-2xl">
-                {/* Carousel Container */}
-                <div className="relative w-full h-full overflow-hidden">
-                  {/* Video 1 with Glitch Exit */}
-                  <div
-                    className="absolute inset-0"
-                    style={{ animation: 'video-glitch-exit-1 14s infinite' }}
-                  >
-                    <video
-                      playsInline
-                      autoPlay
-                      muted
-                      loop
-                      preload="auto"
-                      className="w-full h-full"
-                      style={{
-                        transform: 'scale(1.17)',
-                        objectFit: 'cover',
-                        objectPosition: 'center'
-                      }}
+          {/* Right Column: 3D Depth-Layered Stacked Showcase Deck */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
+            className="lg:col-span-7 w-full perspective-1200"
+          >
+            <div className="relative pt-4 pb-6 pr-3 sm:pr-6">
+              {/* Back depth layer cards */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute inset-x-6 top-0 bottom-10 rounded-2xl bg-gradient-to-br from-sky-500/20 to-cyan-500/5 border border-sky-300/10 rotate-[2.2deg] translate-x-2"
+              />
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute inset-x-3 top-2 bottom-8 rounded-2xl bg-[#091829]/80 border border-sky-300/20 rotate-[1deg] translate-x-1"
+              />
+
+              {/* Active foreground showcase card */}
+              <div className="water-card relative rounded-2xl overflow-hidden shadow-[0_32px_70px_-20px_rgba(2,132,199,0.5)]">
+                <div className="relative aspect-video w-full overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={current.id}
+                      initial={{ opacity: 0, scale: 1.02 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.99 }}
+                      transition={{ duration: 0.42, ease: 'easeInOut' }}
+                      className="absolute inset-0"
                     >
-                      <source src="/assets/make.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
+                      {current.kind === 'video' ? (
+                        <video
+                          playsInline
+                          autoPlay
+                          muted
+                          loop
+                          preload="metadata"
+                          className="w-full h-full object-cover object-center"
+                        >
+                          <source src={current.src} type="video/mp4" />
+                        </video>
+                      ) : (
+                        <LiveWorkflowCanvas />
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                {/* Clean footer bar with slide bars (zero numeric counter) */}
+                <div className="px-5 py-3.5 flex items-center justify-between gap-4 bg-[#07111d]/80">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium water-ink-light text-[#eaf4ff] truncate">
+                      {current.title}
+                    </p>
+                    <p className="text-xs font-mono water-ink-muted text-[#7aa3bf] truncate">
+                      {current.subtitle}
+                    </p>
                   </div>
 
-                  {/* Video 2 with Crack Enter */}
-                  <div
-                    className="absolute inset-0"
-                    style={{ animation: 'video-crack-enter-2 14s infinite' }}
-                  >
-                    <video
-                      playsInline
-                      autoPlay
-                      muted
-                      loop
-                      preload="auto"
-                      className="w-full h-full"
-                      style={{
-                        transform: 'scale(1.4)',
-                        objectFit: 'cover',
-                        objectPosition: 'center'
-                      }}
+                  <div className="flex items-center gap-2 shrink-0">
+                    <div className="hidden sm:flex items-center gap-1.5 mr-2">
+                      {HERO_SLIDES.map((s, idx) => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          onClick={() => setActiveSlide(idx)}
+                          aria-label={`Show slide ${s.title}`}
+                          className={`h-1.5 rounded-full transition-all ${
+                            idx === activeSlide
+                              ? 'droplet-badge w-6'
+                              : 'w-2 bg-sky-300/30 hover:bg-sky-300/50'
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveSlide(
+                          (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+                        )
+                      }
+                      className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-sky-300/20 text-sky-200 hover:bg-sky-400/10 hover:border-sky-300/40 transition-colors"
+                      aria-label="Previous workflow preview"
                     >
-                      <source src="/assets/my-n8n.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
+                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
+                      className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-sky-300/20 text-sky-200 hover:bg-sky-400/10 hover:border-sky-300/40 transition-colors"
+                      aria-label="Next workflow preview"
+                    >
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
                   </div>
-
-                  {/* Glitch Overlay Effects */}
-                  <div
-                    className="absolute inset-0 pointer-events-none mix-blend-overlay"
-                    style={{ animation: 'glitch-overlay 14s infinite' }}
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-r from-red-500/0 via-cyan-500/20 to-red-500/0" />
-                  </div>
-
-                  {/* Crack Lines Effect */}
-                  <svg
-                    className="absolute inset-0 w-full h-full pointer-events-none"
-                    style={{ animation: 'crack-lines 14s infinite' }}
-                  >
-                    <line x1="0%" y1="0%" x2="100%" y2="100%" stroke="white" strokeWidth="2" opacity="0" className="crack-line-1" />
-                    <line x1="100%" y1="0%" x2="0%" y2="100%" stroke="white" strokeWidth="2" opacity="0" className="crack-line-2" />
-                    <line x1="50%" y1="0%" x2="50%" y2="100%" stroke="white" strokeWidth="1.5" opacity="0" className="crack-line-3" />
-                  </svg>
-
-                  {/* Subtle Bottom Gradient */}
-                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/40 to-transparent pointer-events-none light-theme:from-white/60" />
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Animation Keyframes */}
-          <style jsx>{`
-          /* Video 1: Glitch Exit with RGB Split & Slide */
-          @keyframes video-glitch-exit-1 {
-            0% {
-              opacity: 1;
-              transform: scale(1) translate(0, 0);
-              filter: blur(0px) hue-rotate(0deg);
-              clip-path: inset(0 0 0 0);
-              z-index: 2;
-            }
-            40% {
-              opacity: 1;
-              transform: scale(1.02) translate(0, 0);
-              filter: blur(0px) hue-rotate(0deg);
-              clip-path: inset(0 0 0 0);
-              z-index: 2;
-            }
-            45% {
-              opacity: 1;
-              transform: scale(1.05) translate(-5px, 0);
-              filter: blur(0px) hue-rotate(10deg);
-              clip-path: inset(0 0 0 0);
-              z-index: 2;
-            }
-            47% {
-              opacity: 0.9;
-              transform: scale(1.08) translate(8px, -3px);
-              filter: blur(1px) hue-rotate(-10deg) saturate(2);
-              clip-path: polygon(0 0, 100% 0, 100% 30%, 0 35%);
-              z-index: 2;
-            }
-            49% {
-              opacity: 0.7;
-              transform: scale(1.12) translate(-12px, 5px);
-              filter: blur(3px) hue-rotate(15deg) saturate(3);
-              clip-path: polygon(0 35%, 100% 30%, 100% 70%, 0 75%);
-              z-index: 2;
-            }
-            50% {
-              opacity: 0;
-              transform: scale(1.2) translate(50px, 0) rotate(2deg);
-              filter: blur(10px) hue-rotate(30deg) saturate(0);
-              clip-path: polygon(0 75%, 100% 70%, 100% 100%, 0 100%);
-              z-index: 1;
-            }
-            92% {
-              opacity: 0;
-              transform: scale(0.8) translate(-50px, 0) rotate(-2deg);
-              filter: blur(10px) hue-rotate(-30deg);
-              clip-path: inset(0 0 100% 0);
-              z-index: 1;
-            }
-            96% {
-              opacity: 0.3;
-              transform: scale(0.9) translate(-10px, 0) rotate(-1deg);
-              filter: blur(5px) hue-rotate(-10deg);
-              clip-path: inset(0 0 50% 0);
-              z-index: 1;
-            }
-            98% {
-              opacity: 0.7;
-              transform: scale(0.95) translate(-3px, 0);
-              filter: blur(2px) hue-rotate(-5deg);
-              clip-path: inset(0 0 20% 0);
-              z-index: 1;
-            }
-            100% {
-              opacity: 1;
-              transform: scale(1) translate(0, 0);
-              filter: blur(0px) hue-rotate(0deg);
-              clip-path: inset(0 0 0 0);
-              z-index: 2;
-            }
-          }
-
-          /* Video 2: Crack Enter with Shatter & Slide */
-          @keyframes video-crack-enter-2 {
-            0% {
-              opacity: 0;
-              transform: scale(0.8) translate(-50px, 0) rotate(-2deg);
-              filter: blur(10px) brightness(0.5);
-              clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
-              z-index: 1;
-            }
-            40% {
-              opacity: 0;
-              transform: scale(0.85) translate(-30px, 0) rotate(-1.5deg);
-              filter: blur(8px) brightness(0.6);
-              clip-path: polygon(0 0, 10% 0, 10% 100%, 0 100%);
-              z-index: 1;
-            }
-            45% {
-              opacity: 0.2;
-              transform: scale(0.9) translate(-15px, 0) rotate(-1deg);
-              filter: blur(5px) brightness(0.7);
-              clip-path: polygon(0 0, 30% 0, 30% 100%, 0 100%);
-              z-index: 1;
-            }
-            47% {
-              opacity: 0.4;
-              transform: scale(0.92) translate(-8px, 3px) rotate(-0.5deg);
-              filter: blur(3px) brightness(0.8) saturate(1.5);
-              clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
-              z-index: 1;
-            }
-            49% {
-              opacity: 0.7;
-              transform: scale(0.96) translate(-3px, -2px);
-              filter: blur(1px) brightness(0.9) saturate(2);
-              clip-path: polygon(0 0, 80% 0, 80% 100%, 0 100%);
-              z-index: 1;
-            }
-            50% {
-              opacity: 1;
-              transform: scale(1) translate(0, 0);
-              filter: blur(0px) brightness(1);
-              clip-path: inset(0 0 0 0);
-              z-index: 2;
-            }
-            92% {
-              opacity: 1;
-              transform: scale(1.03) translate(0, 0);
-              filter: blur(0px) brightness(1);
-              clip-path: inset(0 0 0 0);
-              z-index: 2;
-            }
-            96% {
-              opacity: 0.8;
-              transform: scale(1.08) translate(10px, -5px) rotate(1deg);
-              filter: blur(2px) brightness(1.1) hue-rotate(10deg);
-              clip-path: polygon(0 0, 100% 0, 100% 70%, 0 65%);
-              z-index: 2;
-            }
-            98% {
-              opacity: 0.5;
-              transform: scale(1.15) translate(25px, 0) rotate(2deg);
-              filter: blur(5px) brightness(1.2) hue-rotate(20deg);
-              clip-path: polygon(0 0, 100% 0, 100% 40%, 0 35%);
-              z-index: 2;
-            }
-            100% {
-              opacity: 0;
-              transform: scale(1.25) translate(50px, 0) rotate(3deg);
-              filter: blur(10px) brightness(1.5) hue-rotate(30deg);
-              clip-path: polygon(0 0, 100% 0, 100% 10%, 0 5%);
-              z-index: 1;
-            }
-          }
-
-          /* Glitch Overlay Flash */
-          @keyframes glitch-overlay {
-            0%, 44%, 51%, 100% {
-              opacity: 0;
-            }
-            45%, 46% {
-              opacity: 0.4;
-              transform: translateX(-5px);
-            }
-            47%, 48% {
-              opacity: 0.6;
-              transform: translateX(5px);
-            }
-            49%, 50% {
-              opacity: 0.8;
-              transform: translateX(-3px);
-            }
-          }
-
-          /* Crack Lines Animation */
-          @keyframes crack-lines {
-            0%, 46%, 52%, 100% {
-              opacity: 0;
-            }
-            47% {
-              opacity: 0;
-            }
-            48% {
-              opacity: 0.6;
-            }
-            49% {
-              opacity: 0.9;
-            }
-            50% {
-              opacity: 1;
-            }
-            51% {
-              opacity: 0.5;
-            }
-          }
-
-          .crack-line-1 {
-            animation: crack-flash-1 14s infinite;
-          }
-
-          .crack-line-2 {
-            animation: crack-flash-2 14s infinite;
-          }
-
-          .crack-line-3 {
-            animation: crack-flash-3 14s infinite;
-          }
-
-          @keyframes crack-flash-1 {
-            0%, 47.5%, 51%, 100% { opacity: 0; }
-            48%, 50% { opacity: 0.8; }
-          }
-
-          @keyframes crack-flash-2 {
-            0%, 47.8%, 51%, 100% { opacity: 0; }
-            48.2%, 50% { opacity: 0.7; }
-          }
-
-          @keyframes crack-flash-3 {
-            0%, 48%, 51%, 100% { opacity: 0; }
-            48.5%, 50% { opacity: 0.6; }
-          }
-
-          @keyframes float {
-            0%, 100% {
-              transform: translateY(0px) rotate(0deg);
-            }
-            50% {
-              transform: translateY(-20px) rotate(5deg);
-            }
-          }
-
-          .animate-float {
-            animation: float 4s ease-in-out infinite;
-          }
-        `}</style>
-        </div>
-
-        {/* Bottom tag */}
-        <div className="absolute bottom-10 left-14 z-10">
-          <p className="text-gray-400 text-lg">Intelligence in Motion</p>
+          </motion.div>
         </div>
       </div>
     </section>
