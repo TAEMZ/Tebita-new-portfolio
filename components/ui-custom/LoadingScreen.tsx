@@ -2,39 +2,42 @@
 
 import { useEffect, useState } from 'react';
 
+// In-memory flag: resets on every full page load/refresh (so the droplet always plays),
+// while staying true across internal SPA navigation (so clicking Back is instant).
+let hasPlayedIntro = false;
+
 export default function LoadingScreen() {
   const [progress, setProgress] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(() => !hasPlayedIntro);
   const [isFading, setIsFading] = useState(false);
 
   useEffect(() => {
+    if (!isVisible) return;
+
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    // Only play the droplet intro once per browser session so Back navigation is instant
-    if (sessionStorage.getItem('tebita-intro-shown') === '1') {
+    if (prefersReduced) {
+      hasPlayedIntro = true;
+      setIsVisible(false);
       return;
     }
-
-    sessionStorage.setItem('tebita-intro-shown', '1');
-    setIsVisible(true);
 
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
+          hasPlayedIntro = true;
           setIsFading(true);
-          setTimeout(() => setIsVisible(false), 260);
+          setTimeout(() => setIsVisible(false), 300);
           return 100;
         }
-        return prev + 12;
+        return prev + 10;
       });
-    }, 30);
+    }, 32);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [isVisible]);
 
   if (!isVisible) return null;
 
