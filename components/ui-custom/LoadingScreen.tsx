@@ -4,29 +4,34 @@ import { useEffect, useState } from 'react';
 
 export default function LoadingScreen() {
   const [progress, setProgress] = useState(0);
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible, setIsVisible] = useState(false);
   const [isFading, setIsFading] = useState(false);
 
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setIsVisible(false);
+    if (prefersReduced) return;
+
+    // Only play the droplet intro once per browser session so Back navigation is instant
+    if (sessionStorage.getItem('tebita-intro-shown') === '1') {
       return;
     }
+
+    sessionStorage.setItem('tebita-intro-shown', '1');
+    setIsVisible(true);
 
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
           setIsFading(true);
-          setTimeout(() => setIsVisible(false), 320);
+          setTimeout(() => setIsVisible(false), 260);
           return 100;
         }
-        return prev + 10;
+        return prev + 12;
       });
-    }, 35);
+    }, 30);
 
     return () => clearInterval(interval);
   }, []);
@@ -40,7 +45,7 @@ export default function LoadingScreen() {
         isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div className="relative flex flex-col items-center gap-6">
+      <div className="relative flex flex-col items-center gap-5">
         <span className="absolute -top-6 w-32 h-32 rounded-full border border-sky-400/30 animate-ripple-orbit" />
 
         <div className="relative w-16 h-20">
@@ -54,7 +59,14 @@ export default function LoadingScreen() {
               <clipPath id="loaderDropletClip">
                 <path d="M50 10C50 10 20 50 20 75C20 95 33.43 110 50 110C66.57 110 80 95 80 75C80 50 50 10 50 10Z" />
               </clipPath>
-              <linearGradient id="loaderWaterFill" x1="50" y1="10" x2="50" y2="110" gradientUnits="userSpaceOnUse">
+              <linearGradient
+                id="loaderWaterFill"
+                x1="50"
+                y1="10"
+                x2="50"
+                y2="110"
+                gradientUnits="userSpaceOnUse"
+              >
                 <stop stopColor="#7dd3fc" />
                 <stop offset="0.5" stopColor="#38bdf8" />
                 <stop offset="1" stopColor="#0284c7" />
@@ -70,9 +82,9 @@ export default function LoadingScreen() {
             <g clipPath="url(#loaderDropletClip)">
               <rect
                 x="0"
-                y={110 - progress}
+                y={110 - Math.min(progress, 100)}
                 width="100"
-                height={progress}
+                height={Math.min(progress, 100)}
                 fill="url(#loaderWaterFill)"
                 className="transition-all duration-100 ease-linear"
               />
@@ -80,16 +92,8 @@ export default function LoadingScreen() {
           </svg>
         </div>
 
-        <div className="text-center">
-          <div className="font-heading text-2xl font-semibold tracking-[0.14em] water-ink-light text-[#eaf4ff]">
-            TEBITA <span className="font-light text-sky-300/80">TECH</span>
-          </div>
-          <div className="mt-3 w-36 h-0.5 rounded-full bg-sky-300/20 overflow-hidden mx-auto">
-            <div
-              className="h-full bg-gradient-to-r from-sky-400 to-cyan-300 transition-all duration-100 ease-linear"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
+        <div className="font-heading text-2xl font-semibold tracking-[0.14em] water-ink-light text-[#eaf4ff]">
+          TEBITA <span className="font-light text-sky-300/80">TECH</span>
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 
@@ -32,6 +32,7 @@ const NAV_LINKS = [
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -176,7 +177,10 @@ export default function Header() {
             <div
               ref={dropdownRef}
               className="relative"
-              onMouseEnter={() => setIndustriesOpen(true)}
+              onMouseEnter={() => {
+                setIndustriesOpen(true);
+                INDUSTRIES.slice(0, 6).forEach((ind) => router.prefetch(ind.href));
+              }}
               onMouseLeave={() => setIndustriesOpen(false)}
             >
               <button
@@ -217,6 +221,7 @@ export default function Header() {
                               key={industry.href}
                               href={industry.href}
                               prefetch
+                              onMouseEnter={() => router.prefetch(industry.href)}
                               onClick={() => setIndustriesOpen(false)}
                               className={`group flex items-center justify-between gap-2 px-3 py-2.5 text-[13px] font-sans font-medium rounded-xl transition-colors ${
                                 isCurrent
