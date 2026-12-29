@@ -50,7 +50,7 @@ export default function RootLayout({
       className={`${outfit.variable} ${workSans.variable} ${jetbrainsMono.variable} light-theme scroll-smooth`}
       data-scroll-behavior="smooth"
     >
-      <body className="font-sans antialiased bg-[#f3f9fd] text-[#071b2e] selection:bg-sky-400/25 selection:text-sky-900 overflow-x-hidden">
+      <body className="font-sans antialiased selection:bg-sky-400/25 overflow-x-hidden">
         <WaterRippleCanvas />
         <div className="relative z-10">{children}</div>
         <AssistantWidget />
